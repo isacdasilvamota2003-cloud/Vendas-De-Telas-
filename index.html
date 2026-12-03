@@ -1,0 +1,1587 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CLUBE ZERO — ISAC &amp; DHARA | Catálogo TV do Futuro</title>
+  <style>
+    :root {
+      --bg: #080a10;
+      --bg-elev: #101522;
+      --card: #141b2c;
+      --card-2: #192237;
+      --text: #f3f6fc;
+      --muted: #9aa7bf;
+      --accent: #38e89a;
+      --accent-2: #5aa9ff;
+      --gold: #f5b942;
+      --danger: #ff5d73;
+      --border: rgba(255, 255, 255, 0.1);
+      --radius: 16px;
+      --shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background:
+        radial-gradient(circle at 15% 0%, rgba(56, 232, 154, 0.12), transparent 40%),
+        radial-gradient(circle at 85% 10%, rgba(90, 169, 255, 0.14), transparent 42%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button,
+    input,
+    select {
+      font: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    .container {
+      width: min(1160px, 92%);
+      margin: 0 auto;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(14px);
+      background: rgba(8, 10, 16, 0.84);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 14px 0;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+    }
+
+    .brand-badge {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #061018;
+      font-weight: 900;
+      font-size: 0.95rem;
+    }
+
+    .brand-sub {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    nav a:hover {
+      color: var(--text);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--card);
+      padding: 9px 14px;
+      border-radius: 11px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      border-color: rgba(255, 255, 255, 0.25);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), #24c982);
+      color: #05120c;
+      border: none;
+      font-weight: 700;
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.05);
+    }
+
+    .btn-sm {
+      padding: 6px 11px;
+      font-size: 0.82rem;
+      border-radius: 9px;
+    }
+
+    .cart-count {
+      background: var(--accent);
+      color: #05120c;
+      font-weight: 800;
+      font-size: 0.75rem;
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+
+    .user-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: rgba(56, 232, 154, 0.12);
+      border: 1px solid rgba(56, 232, 154, 0.35);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 36px 0 28px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 26px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--accent);
+      background: rgba(56, 232, 154, 0.1);
+      border: 1px solid rgba(56, 232, 154, 0.28);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-size: clamp(1.9rem, 4vw, 2.85rem);
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      margin-bottom: 14px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1rem;
+      margin-bottom: 20px;
+      max-width: 58ch;
+    }
+
+    .rating-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 20px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .stars {
+      color: var(--gold);
+      letter-spacing: 2px;
+      font-size: 1rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+    }
+
+    .contact-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+    }
+
+    .contact-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 0.85rem;
+    }
+
+    .contact-card span {
+      display: block;
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+
+    .hero-media {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-media img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      display: block;
+    }
+
+    .media-fallback {
+      display: none;
+      padding: 36px 24px;
+      text-align: center;
+      background: linear-gradient(160deg, #162238, #0c1220);
+      aspect-ratio: 1 / 1;
+      align-content: center;
+    }
+
+    .media-fallback.active {
+      display: grid;
+      gap: 10px;
+    }
+
+    /* Sections */
+    section {
+      padding: 34px 0;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.4rem, 2.5vw, 1.9rem);
+      letter-spacing: -0.015em;
+    }
+
+    .section-head p {
+      color: var(--muted);
+      font-size: 0.92rem;
+      max-width: 54ch;
+    }
+
+    /* Controls */
+    .controls {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      padding: 14px;
+      border-radius: var(--radius);
+      margin-bottom: 22px;
+    }
+
+    .filters {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .chip {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      transition: all 0.15s ease;
+    }
+
+    .chip.active,
+    .chip:hover {
+      background: rgba(56, 232, 154, 0.14);
+      border-color: var(--accent);
+      color: var(--text);
+    }
+
+    .search-box {
+      flex: 1;
+      min-width: 220px;
+      max-width: 320px;
+      position: relative;
+    }
+
+    .search-box input {
+      width: 100%;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 0.88rem;
+      outline: none;
+    }
+
+    .search-box input:focus {
+      border-color: var(--accent-2);
+    }
+
+    /* Catalog Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: transform 0.16s ease, border-color 0.16s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(90, 169, 255, 0.35);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(90, 169, 255, 0.14);
+      color: #8cc4ff;
+    }
+
+    .card h3 {
+      font-size: 1.05rem;
+      margin-top: 8px;
+    }
+
+    .card-desc {
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-top: 5px;
+    }
+
+    .price-box {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 12px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .price-item span {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    .price-item strong {
+      font-size: 0.98rem;
+      color: var(--accent);
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .card-actions .btn {
+      flex: 1;
+      justify-content: center;
+    }
+
+    /* Spotify & Reseller */
+    .split-panel {
+      display: grid;
+      grid-template-columns: 1.35fr 0.65fr;
+      gap: 18px;
+    }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+    }
+
+    .feature-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .feature-item {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 0.86rem;
+    }
+
+    .feature-item strong {
+      display: block;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .feature-item span {
+      color: var(--muted);
+    }
+
+    .reseller-badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--gold);
+      background: rgba(245, 185, 66, 0.14);
+      border: 1px solid rgba(245, 185, 66, 0.35);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .reseller-price {
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: var(--accent);
+      margin: 12px 0 6px;
+    }
+
+    /* Payment Section */
+    .payment-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 16px;
+    }
+
+    .pix-box {
+      background: var(--card-2);
+      border: 1px solid rgba(56, 232, 154, 0.35);
+      border-radius: 12px;
+      padding: 12px;
+      margin-top: 10px;
+      font-size: 0.88rem;
+    }
+
+    .pix-key-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 8px 10px;
+      margin: 8px 0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.86rem;
+      word-break: break-all;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 24px 0 36px;
+      margin-top: 24px;
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+
+    .footer-wrap {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* Drawer & Modals */
+    .backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 5, 10, 0.72);
+      backdrop-filter: blur(5px);
+      z-index: 60;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .backdrop.open {
+      display: flex;
+    }
+
+    .drawer-backdrop {
+      justify-content: flex-end;
+      padding: 0;
+    }
+
+    .modal {
+      width: min(520px, 100%);
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .drawer {
+      width: min(440px, 100%);
+      height: 100%;
+      background: var(--bg-elev);
+      border-left: 1px solid var(--border);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      overflow-y: auto;
+    }
+
+    .modal-head,
+    .drawer-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .close-btn {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      font-size: 1.1rem;
+    }
+
+    .cart-items {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+      overflow-y: auto;
+    }
+
+    .cart-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .cart-item small {
+      color: var(--muted);
+      display: block;
+    }
+
+    .qty-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+
+    .form-group input,
+    .form-group select {
+      width: 100%;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 11px;
+      font-size: 0.9rem;
+    }
+
+    .payment-options {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .pay-choice {
+      border: 1px solid var(--border);
+      background: var(--card);
+      border-radius: 10px;
+      padding: 9px 8px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .pay-choice.active {
+      border-color: var(--accent);
+      background: rgba(56, 232, 154, 0.14);
+      color: var(--accent);
+    }
+
+    .whatsapp-preview {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      white-space: pre-wrap;
+      max-height: 165px;
+      overflow-y: auto;
+      margin-top: 8px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--accent);
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 80;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 860px) {
+      .hero-grid,
+      .split-panel {
+        grid-template-columns: 1fr;
+      }
+
+      nav {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-wrap">
+      <a href="#" class="brand">
+        <span class="brand-badge">CZ</span>
+        <span>
+          CLUBE ZERO
+          <span class="brand-sub">ISAC &amp; DHARA • Catálogo TV do Futuro</span>
+        </span>
+      </a>
+
+      <nav aria-label="Navegação principal">
+        <a href="#catalogo">Catálogo</a>
+        <a href="#spotify">Spotify</a>
+        <a href="#revenda">Revenda</a>
+        <a href="#pagamento">Pagamento</a>
+      </nav>
+
+      <div class="header-actions">
+        <div id="sessionIndicator" class="user-pill" style="display: none;">
+          <span id="sessionLabel">Membro</span>
+          <button type="button" class="btn btn-sm" id="logoutBtn">Sair</button>
+        </div>
+        <button type="button" class="btn" id="openLoginBtn">Entrar</button>
+        <button type="button" class="btn btn-primary" id="openCartBtn">
+          Carrinho <span class="cart-count" id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">Catálogo Oficial • TV do Futuro</span>
+          <h1>Assinaturas, Canais ao Vivo, Streaming e Áudio em um só lugar</h1>
+          <p>
+            Confira os planos mensais e anuais da vitrine <strong>CLUBE ZERO — ISAC &amp; DHARA</strong>,
+            com opções de streaming, esportes, criação, áudio e revenda de painel.
+          </p>
+
+          <div class="rating-box" aria-label="Avaliação 5 de 5 estrelas">
+            <span class="stars">★★★★★</span>
+            <span>5,0 / 5,0 • Atendimento direto via WhatsApp</span>
+          </div>
+
+          <div class="hero-actions">
+            <a href="#catalogo" class="btn btn-primary">Ver Planos e Serviços</a>
+            <a href="#pagamento" class="btn">Dados do Pix</a>
+          </div>
+
+          <div class="contact-strip">
+            <div class="contact-card">
+              <span>WhatsApp ADM</span>
+              <strong>32987130229</strong>
+            </div>
+            <div class="contact-card">
+              <span>WhatsApp Suporte</span>
+              <strong>329871261</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-media">
+          <img
+            id="heroImg"
+            src="1000008086.jpg"
+            alt="Arte oficial CLUBE ZERO — ISAC &amp; DHARA"
+          />
+          <div id="heroFallback" class="media-fallback">
+            <strong>CLUBE ZERO — ISAC &amp; DHARA</strong>
+            <p class="card-desc">
+              Coloque o arquivo <code>1000008086.jpg</code> na mesma pasta do <code>index.html</code> para exibir a capa completa.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="catalogo">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Tabela de Assinaturas e Serviços</h2>
+            <p>
+              Valores oficiais do catálogo em planos <strong>Mensal</strong> e <strong>Anual</strong>. Adicione ao carrinho ou abra os detalhes de cada item.
+            </p>
+          </div>
+        </div>
+
+        <div class="controls">
+          <div class="filters" id="categoryFilters" role="group" aria-label="Filtrar por categoria">
+            <button type="button" class="chip active" data-category="todos">Todos</button>
+            <button type="button" class="chip" data-category="filmes-series">Filmes &amp; Séries</button>
+            <button type="button" class="chip" data-category="ao-vivo-esportes">TV ao Vivo &amp; Esportes</button>
+            <button type="button" class="chip" data-category="audio-video">Áudio &amp; Vídeo</button>
+            <button type="button" class="chip" data-category="criacao">Criação</button>
+          </div>
+
+          <div class="search-box">
+            <input
+              type="search"
+              id="searchInput"
+              placeholder="Buscar plataforma ou serviço..."
+              aria-label="Buscar plataforma ou serviço"
+            />
+          </div>
+        </div>
+
+        <div class="grid" id="catalogGrid"></div>
+      </div>
+    </section>
+
+    <section id="spotify">
+      <div class="container">
+        <div class="split-panel">
+          <div class="panel">
+            <span class="tag">Áudio e Streaming</span>
+            <h2 style="margin-top: 8px;">Spotify: Características Gerais e Recursos</h2>
+            <p class="card-desc" style="margin-top: 6px;">
+              Serviço de streaming digital voltado principalmente para música, podcasts, vídeos e audiolivros,
+              reunindo artistas nacionais e internacionais, álbuns, coletâneas e programas sob demanda.
+              No catálogo atualizado: <strong>R$ 16,00</strong> no plano mensal e <strong>R$ 00,00</strong> no plano anual.
+            </p>
+
+            <div class="feature-list">
+              <div class="feature-item">
+                <strong>Catálogo variado</strong>
+                <span>Músicas de vários gêneros e épocas, playlists por humor ou atividade, lançamentos, originais, podcasts e audiolivros.</span>
+              </div>
+              <div class="feature-item">
+                <strong>Qualidade de som e controles</strong>
+                <span>Ajuste de qualidade conforme conexão ou armazenamento, equalizador, normalização de volume, transições, letras e arquivos locais.</span>
+              </div>
+              <div class="feature-item">
+                <strong>Sem interrupções e offline</strong>
+                <span>Elimina anúncios entre músicas, permite escolher faixas livremente e baixar conteúdos para ouvir sem internet.</span>
+              </div>
+              <div class="feature-item">
+                <strong>Algoritmos e personalização</strong>
+                <span>Recomendações contínuas, listas diárias e sazonais, rádio por música ou artista e descoberta baseada no histórico.</span>
+              </div>
+              <div class="feature-item">
+                <strong>Funções sociais</strong>
+                <span>Playlists colaborativas, sessões compartilhadas em tempo real, compartilhamento em redes sociais e retrospectivas.</span>
+              </div>
+              <div class="feature-item">
+                <strong>Multiplataforma</strong>
+                <span>Smartphones, tablets, computadores, navegador, smart TVs, consoles, wearables, sistemas automotivos e caixas conectadas.</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel" id="revenda">
+            <span class="reseller-badge">REVENDA PAINEL</span>
+            <h2>Acesso de Revenda</h2>
+            <p class="card-desc" style="margin-top: 6px;">
+              Opção dedicada para quem deseja trabalhar com revenda do painel vinculado ao catálogo.
+            </p>
+            <div class="reseller-price">Apenas R$ 00,00</div>
+            <p class="card-desc">
+              Responsável: <strong>ISAC</strong><br />
+              Contato: <strong>32987130229</strong>
+            </p>
+            <div style="margin-top: 16px; display: flex; flex-direction: column; gap: 8px;">
+              <button type="button" class="btn btn-primary" id="addResellerBtn">
+                Adicionar Revenda Painel ao Carrinho
+              </button>
+              <a
+                href="https://wa.me/5532987130229?text=Ol%C3%A1%20Isac%2C%20tenho%20interesse%20na%20Revenda%20Painel%20do%20Clube%20Zero."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn"
+              >
+                Chamar Isac no WhatsApp
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="pagamento">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Formas de Pagamento</h2>
+            <p>
+              Confira os dados oficiais de pagamento por Pix e demais modalidades disponíveis no fechamento do pedido.
+            </p>
+          </div>
+        </div>
+
+        <div class="payment-grid">
+          <div class="panel">
+            <h3>Pix (Transferência Instantânea)</h3>
+            <p class="card-desc">Chave oficial cadastrada para recebimento imediato via Pix.</p>
+            <div class="pix-box">
+              <div><strong>Tipo de chave:</strong> CPF</div>
+              <div class="pix-key-row">
+                <span id="pixKeyText">10867550651</span>
+                <button type="button" class="btn btn-sm btn-primary" id="copyPixBtn">Copiar</button>
+              </div>
+              <div><strong>Recebedor:</strong> Isac Da Silva Mota</div>
+              <div><strong>Banco:</strong> PicPay</div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <h3>Cartão &amp; Combinar no WhatsApp</h3>
+            <p class="card-desc">
+              Você também pode selecionar <strong>Cartão</strong> ou <strong>Boleto / Combinar</strong> no carrinho e enviar o resumo completo diretamente para o WhatsApp da equipe.
+            </p>
+            <div style="margin-top: 14px; font-size: 0.86rem; color: var(--muted);">
+              <div>• <strong>ADM:</strong> 32987130229</div>
+              <div>• <strong>Suporte:</strong> 329871261</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-wrap">
+      <div>
+        <strong>CLUBE ZERO — ISAC &amp; DHARA</strong> • Catálogo TV do Futuro
+      </div>
+      <div>
+        Pix CPF 10867550651 • Isac Da Silva Mota • Banco PicPay
+      </div>
+    </div>
+  </footer>
+
+  <!-- Cart Drawer -->
+  <div class="backdrop drawer-backdrop" id="cartBackdrop" aria-hidden="true">
+    <aside class="drawer" role="dialog" aria-label="Carrinho de pedidos">
+      <div>
+        <div class="drawer-head">
+          <h3>Seu Carrinho</h3>
+          <button type="button" class="close-btn" id="closeCartBtn" aria-label="Fechar carrinho">&times;</button>
+        </div>
+
+        <div class="cart-items" id="cartItems"></div>
+      </div>
+
+      <div id="cartFooter">
+        <div class="form-group">
+          <label for="customerName">Seu nome (opcional para o resumo)</label>
+          <input type="text" id="customerName" placeholder="Ex.: João Silva" />
+        </div>
+
+        <div class="form-group">
+          <label>Forma de pagamento</label>
+          <div class="payment-options" id="paymentMethodGroup">
+            <button type="button" class="pay-choice active" data-method="Pix">Pix</button>
+            <button type="button" class="pay-choice" data-method="Cartão">Cartão</button>
+            <button type="button" class="pay-choice" data-method="Boleto / Combinar">Combinar</button>
+          </div>
+        </div>
+
+        <div id="drawerPixInfo" class="pix-box" style="margin-bottom: 12px;">
+          <div><strong>Pix CPF:</strong> 10867550651</div>
+          <div><strong>Recebedor:</strong> Isac Da Silva Mota</div>
+          <div><strong>Banco:</strong> PicPay</div>
+        </div>
+
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+          <span style="color: var(--muted); font-size: 0.9rem;">Total estimado</span>
+          <strong id="cartTotal" style="font-size: 1.15rem; color: var(--accent);">R$ 0,00</strong>
+        </div>
+
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <button type="button" class="btn btn-primary" style="flex: 1;" id="sendWhatsappBtn">
+            Enviar Pedido no WhatsApp
+          </button>
+          <button type="button" class="btn" id="clearCartBtn">Limpar</button>
+        </div>
+
+        <div class="whatsapp-preview" id="whatsappPreview">Adicione itens para gerar o resumo do pedido.</div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Details Modal -->
+  <div class="backdrop" id="detailBackdrop" aria-hidden="true">
+    <div class="modal" role="dialog" aria-labelledby="detailTitle">
+      <div class="modal-head">
+        <div>
+          <span class="tag" id="detailCategory">Categoria</span>
+          <h3 id="detailTitle" style="margin-top: 6px;">Título</h3>
+        </div>
+        <button type="button" class="close-btn" id="closeDetailBtn" aria-label="Fechar detalhes">&times;</button>
+      </div>
+      <p id="detailDesc" class="card-desc" style="margin-bottom: 14px;"></p>
+      <div class="price-box" style="margin-bottom: 16px;">
+        <div class="price-item">
+          <span>Plano Mensal</span>
+          <strong id="detailMonthly">R$ 0,00</strong>
+        </div>
+        <div class="price-item">
+          <span>Plano Anual</span>
+          <strong id="detailAnnual">R$ 0,00</strong>
+        </div>
+      </div>
+      <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+        <button type="button" class="btn btn-primary" style="flex: 1;" id="detailAddMonthlyBtn">
+          Adicionar Mensal
+        </button>
+        <button type="button" class="btn" style="flex: 1;" id="detailAddAnnualBtn">
+          Adicionar Anual
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Login Modal -->
+  <div class="backdrop" id="loginBackdrop" aria-hidden="true">
+    <div class="modal" role="dialog" aria-labelledby="loginTitle">
+      <div class="modal-head">
+        <h3 id="loginTitle">Entrar no Clube Zero</h3>
+        <button type="button" class="close-btn" id="closeLoginBtn" aria-label="Fechar login">&times;</button>
+      </div>
+      <p class="card-desc" style="margin-bottom: 14px;">
+        Acesso demonstrativo local no navegador para identificar sua sessão na vitrine.
+      </p>
+      <form id="loginForm">
+        <div class="form-group">
+          <label for="loginName">Nome ou usuário</label>
+          <input type="text" id="loginName" placeholder="Ex.: Isac / Membro" required />
+        </div>
+        <div class="form-group">
+          <label for="loginRole">Perfil</label>
+          <select id="loginRole">
+            <option value="Membro">Membro</option>
+            <option value="Administrador">Administrador</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%;">Confirmar Acesso</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const SERVICES = [
+      {
+        id: "netflix-4k",
+        name: "Netflix 4K Sem anúncios",
+        category: "filmes-series",
+        categoryLabel: "Filmes & Séries",
+        monthly: 24.99,
+        annual: 219.90,
+        description: "Streaming de filmes, séries e produções originais em alta resolução 4K sem anúncios."
+      },
+      {
+        id: "sky-tv-mais",
+        name: "Sky TV+",
+        category: "ao-vivo-esportes",
+        categoryLabel: "TV ao Vivo & Esportes",
+        monthly: 0.00,
+        annual: 0.00,
+        description: "Programação televisiva e conteúdos sob demanda conforme tabela oficial do catálogo."
+      },
+      {
+        id: "claro-tv-mais",
+        name: "ClaroTV+",
+        category: "ao-vivo-esportes",
+        categoryLabel: "TV ao Vivo & Esportes",
+        monthly: 14.90,
+        annual: 89.90,
+        description: "Canais e conteúdos de entretenimento disponíveis nos planos mensal e anual."
+      },
+      {
+        id: "globoplay-canais",
+        name: "Globoplay + Canais ao Vivo PREMIUM",
+        category: "ao-vivo-esportes",
+        categoryLabel: "TV ao Vivo & Esportes",
+        monthly: 14.90,
+        annual: 89.90,
+        description: "Novelas, séries, filmes e transmissão de canais ao vivo na opção Premium."
+      },
+      {
+        id: "prime-video",
+        name: "Amazon Prime Video",
+        category: "filmes-series",
+        categoryLabel: "Filmes & Séries",
+        monthly: 12.99,
+        annual: 0.00,
+        description: "Catálogo de filmes, séries e produções originais disponível no serviço."
+      },
+      {
+        id: "max-premium",
+        name: "Max (HBO Max) PREMIUM",
+        category: "filmes-series",
+        categoryLabel: "Filmes & Séries",
+        monthly: 11.99,
+        annual: 0.00,
+        description: "Séries, filmes e lançamentos do catálogo Max na modalidade Premium."
+      },
+      {
+        id: "disney-plus",
+        name: "Disney+",
+        category: "filmes-series",
+        categoryLabel: "Filmes & Séries",
+        monthly: 14.99,
+        annual: 269.90,
+        description: "Títulos de animação, aventura, séries e franquias presentes no catálogo oficial."
+      },
+      {
+        id: "crunchyroll-mega-fan",
+        name: "Crunchyroll Mega Fan",
+        category: "filmes-series",
+        categoryLabel: "Filmes & Séries",
+        monthly: 12.90,
+        annual: 0.00,
+        description: "Catálogo de animes, lançamentos e recursos do plano Mega Fan."
+      },
+      {
+        id: "youtube-premium",
+        name: "YouTube Premium",
+        category: "audio-video",
+        categoryLabel: "Áudio & Vídeo",
+        monthly: 0.00,
+        annual: 0.00,
+        description: "Reprodução de vídeos e músicas sem interrupções de anúncios."
+      },
+      {
+        id: "paramount-plus",
+        name: "Paramount+",
+        category: "filmes-series",
+        categoryLabel: "Filmes & Séries",
+        monthly: 14.90,
+        annual: 0.00,
+        description: "Filmes, séries e conteúdos exclusivos do catálogo Paramount+."
+      },
+      {
+        id: "canva-pro",
+        name: "Canva Pro",
+        category: "criacao",
+        categoryLabel: "Criação",
+        monthly: 0.00,
+        annual: 0.00,
+        description: "Ferramentas e recursos de design gráfico e criação visual."
+      },
+      {
+        id: "nba-league-pass",
+        name: "NBA League Pass Premium",
+        category: "ao-vivo-esportes",
+        categoryLabel: "TV ao Vivo & Esportes",
+        monthly: 0.00,
+        annual: 0.00,
+        description: "Acompanhamento de jogos e conteúdos de basquete na modalidade Premium."
+      },
+      {
+        id: "spotify",
+        name: "Spotify",
+        category: "audio-video",
+        categoryLabel: "Áudio & Vídeo",
+        monthly: 16.00,
+        annual: 0.00,
+        description: "Músicas, podcasts, vídeos e audiolivros sob demanda com recursos multiplataforma."
+      }
+    ];
+
+    const PIX_INFO = {
+      type: "CPF",
+      key: "10867550651",
+      receiver: "Isac Da Silva Mota",
+      bank: "PicPay"
+    };
+
+    const WHATSAPP_ADM = "5532987130229";
+
+    let state = {
+      category: "todos",
+      search: "",
+      cart: [],
+      paymentMethod: "Pix",
+      user: null,
+      activeDetailId: null
+    };
+
+    const formatBRL = (val) =>
+      Number(val || 0).toLocaleString("pt-BR", {
+        style: "currency",
+        currency: "BRL"
+      });
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      toast.textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => toast.classList.remove("show"), 2400);
+    }
+
+    function renderCatalog() {
+      const grid = document.getElementById("catalogGrid");
+      const term = state.search.trim().toLowerCase();
+
+      const filtered = SERVICES.filter((item) => {
+        const matchesCat = state.category === "todos" || item.category === state.category;
+        const matchesTerm =
+          !term ||
+          item.name.toLowerCase().includes(term) ||
+          item.description.toLowerCase().includes(term) ||
+          item.categoryLabel.toLowerCase().includes(term);
+        return matchesCat && matchesTerm;
+      });
+
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="panel" style="grid-column: 1 / -1; text-align: center;">Nenhum serviço encontrado para o filtro atual.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered
+        .map(
+          (item) => `
+          <article class="card">
+            <div>
+              <div class="card-top">
+                <span class="tag">${item.categoryLabel}</span>
+                <button type="button" class="btn btn-sm" onclick="openDetail('${item.id}')">Detalhes</button>
+              </div>
+              <h3>${item.name}</h3>
+              <p class="card-desc">${item.description}</p>
+            </div>
+
+            <div>
+              <div class="price-box" style="margin-bottom: 10px;">
+                <div class="price-item">
+                  <span>Mensal</span>
+                  <strong>${formatBRL(item.monthly)}</strong>
+                </div>
+                <div class="price-item">
+                  <span>Anual</span>
+                  <strong>${formatBRL(item.annual)}</strong>
+                </div>
+              </div>
+              <div class="card-actions">
+                <button type="button" class="btn btn-primary btn-sm" onclick="addToCart('${item.id}', 'Mensal')">
+                  + Mensal
+                </button>
+                <button type="button" class="btn btn-sm" onclick="addToCart('${item.id}', 'Anual')">
+                  + Anual
+                </button>
+              </div>
+            </div>
+          </article>
+        `
+        )
+        .join("");
+    }
+
+    function addToCart(id, cycle) {
+      let itemData;
+      if (id === "revenda-painel") {
+        itemData = {
+          id: "revenda-painel",
+          name: "Revenda Painel (ISAC • 32987130229)",
+          cycle: "Acesso",
+          price: 0.00
+        };
+      } else {
+        const svc = SERVICES.find((s) => s.id === id);
+        if (!svc) return;
+        itemData = {
+          id: `${svc.id}-${cycle}`,
+          name: svc.name,
+          cycle,
+          price: cycle === "Anual" ? svc.annual : svc.monthly
+        };
+      }
+
+      const existing = state.cart.find((c) => c.id === itemData.id);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        state.cart.push({ ...itemData, qty: 1 });
+      }
+
+      renderCart();
+      showToast(`${itemData.name} (${itemData.cycle}) adicionado ao carrinho`);
+    }
+
+    function changeQty(id, delta) {
+      const idx = state.cart.findIndex((c) => c.id === id);
+      if (idx === -1) return;
+      state.cart[idx].qty += delta;
+      if (state.cart[idx].qty <= 0) {
+        state.cart.splice(idx, 1);
+      }
+      renderCart();
+    }
+
+    function buildWhatsappMessage() {
+      const name = document.getElementById("customerName").value.trim();
+      const lines = ["*CLUBE ZERO — ISAC & DHARA*", "Resumo do pedido:"];
+      if (name) lines.push(`Cliente: ${name}`);
+      if (state.user) lines.push(`Sessão: ${state.user.name} (${state.user.role})`);
+
+      let total = 0;
+      state.cart.forEach((c) => {
+        const subtotal = c.price * c.qty;
+        total += subtotal;
+        lines.push(`• ${c.qty}x ${c.name} [${c.cycle}] — ${formatBRL(subtotal)}`);
+      });
+
+      lines.push(`Total: ${formatBRL(total)}`);
+      lines.push(`Pagamento escolhido: ${state.paymentMethod}`);
+      if (state.paymentMethod === "Pix") {
+        lines.push(
+          `Pix ${PIX_INFO.type}: ${PIX_INFO.key} | Recebedor: ${PIX_INFO.receiver} | Banco: ${PIX_INFO.bank}`
+        );
+      }
+      return lines.join("
+");
+    }
+
+    function renderCart() {
+      const container = document.getElementById("cartItems");
+      const countEl = document.getElementById("cartCount");
+      const totalEl = document.getElementById("cartTotal");
+      const previewEl = document.getElementById("whatsappPreview");
+      const pixBox = document.getElementById("drawerPixInfo");
+
+      const totalQty = state.cart.reduce((acc, item) => acc + item.qty, 0);
+      const totalVal = state.cart.reduce((acc, item) => acc + item.price * item.qty, 0);
+
+      countEl.textContent = totalQty;
+      totalEl.textContent = formatBRL(totalVal);
+      pixBox.style.display = state.paymentMethod === "Pix" ? "block" : "none";
+
+      if (!state.cart.length) {
+        container.innerHTML = `<div class="panel" style="text-align: center; color: var(--muted);">Seu carrinho está vazio no momento.</div>`;
+        previewEl.textContent = "Adicione itens para gerar o resumo do pedido.";
+        return;
+      }
+
+      container.innerHTML = state.cart
+        .map(
+          (item) => `
+          <div class="cart-item">
+            <div>
+              <strong>${item.name}</strong>
+              <small>${item.cycle} • ${formatBRL(item.price)} cada</small>
+            </div>
+            <div class="qty-controls">
+              <button type="button" class="btn btn-sm" onclick="changeQty('${item.id}', -1)">-</button>
+              <span>${item.qty}</span>
+              <button type="button" class="btn btn-sm" onclick="changeQty('${item.id}', 1)">+</button>
+            </div>
+          </div>
+        `
+        )
+        .join("");
+
+      previewEl.textContent = buildWhatsappMessage();
+    }
+
+    function openDetail(id) {
+      const svc = SERVICES.find((s) => s.id === id);
+      if (!svc) return;
+      state.activeDetailId = id;
+      document.getElementById("detailCategory").textContent = svc.categoryLabel;
+      document.getElementById("detailTitle").textContent = svc.name;
+      document.getElementById("detailDesc").textContent = svc.description;
+      document.getElementById("detailMonthly").textContent = formatBRL(svc.monthly);
+      document.getElementById("detailAnnual").textContent = formatBRL(svc.annual);
+      document.getElementById("detailBackdrop").classList.add("open");
+    }
+
+    function renderSession() {
+      const indicator = document.getElementById("sessionIndicator");
+      const label = document.getElementById("sessionLabel");
+      const openLoginBtn = document.getElementById("openLoginBtn");
+
+      if (state.user) {
+        indicator.style.display = "inline-flex";
+        label.textContent = `${state.user.name} • ${state.user.role}`;
+        openLoginBtn.style.display = "none";
+      } else {
+        indicator.style.display = "none";
+        openLoginBtn.style.display = "inline-flex";
+      }
+      if (state.cart.length) {
+        document.getElementById("whatsappPreview").textContent = buildWhatsappMessage();
+      }
+    }
+
+    // Hero image fallback check
+    const heroImg = document.getElementById("heroImg");
+    const heroFallback = document.getElementById("heroFallback");
+    heroImg.addEventListener("error", () => {
+      heroImg.style.display = "none";
+      heroFallback.classList.add("active");
+    });
+
+    // Filters & search
+    document.querySelectorAll("#categoryFilters .chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        document.querySelectorAll("#categoryFilters .chip").forEach((c) => c.classList.remove("active"));
+        chip.classList.add("active");
+        state.category = chip.dataset.category;
+        renderCatalog();
+      });
+    });
+
+    document.getElementById("searchInput").addEventListener("input", (e) => {
+      state.search = e.target.value;
+      renderCatalog();
+    });
+
+    // Reseller button
+    document.getElementById("addResellerBtn").addEventListener("click", () => {
+      addToCart("revenda-painel", "Acesso");
+    });
+
+    // Copy Pix button
+    document.getElementById("copyPixBtn").addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(PIX_INFO.key);
+        showToast("Chave Pix 10867550651 copiada!");
+      } catch {
+        showToast("Chave Pix: 10867550651");
+      }
+    });
+
+    // Cart drawer controls
+    const cartBackdrop = document.getElementById("cartBackdrop");
+    document.getElementById("openCartBtn").addEventListener("click", () => {
+      renderCart();
+      cartBackdrop.classList.add("open");
+    });
+    document.getElementById("closeCartBtn").addEventListener("click", () => {
+      cartBackdrop.classList.remove("open");
+    });
+    cartBackdrop.addEventListener("click", (e) => {
+      if (e.target === cartBackdrop) cartBackdrop.classList.remove("open");
+    });
+
+    document.querySelectorAll("#paymentMethodGroup .pay-choice").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#paymentMethodGroup .pay-choice").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.paymentMethod = btn.dataset.method;
+        renderCart();
+      });
+    });
+
+    document.getElementById("customerName").addEventListener("input", () => {
+      if (state.cart.length) {
+        document.getElementById("whatsappPreview").textContent = buildWhatsappMessage();
+      }
+    });
+
+    document.getElementById("clearCartBtn").addEventListener("click", () => {
+      state.cart = [];
+      renderCart();
+      showToast("Carrinho limpo");
+    });
+
+    document.getElementById("sendWhatsappBtn").addEventListener("click", () => {
+      if (!state.cart.length) {
+        showToast("Adicione pelo menos um item antes de enviar");
+        return;
+      }
+      const text = encodeURIComponent(buildWhatsappMessage());
+      window.open(`https://wa.me/${WHATSAPP_ADM}?text=${text}`, "_blank", "noopener,noreferrer");
+    });
+
+    // Detail modal controls
+    const detailBackdrop = document.getElementById("detailBackdrop");
+    document.getElementById("closeDetailBtn").addEventListener("click", () => {
+      detailBackdrop.classList.remove("open");
+    });
+    detailBackdrop.addEventListener("click", (e) => {
+      if (e.target === detailBackdrop) detailBackdrop.classList.remove("open");
+    });
+    document.getElementById("detailAddMonthlyBtn").addEventListener("click", () => {
+      if (state.activeDetailId) addToCart(state.activeDetailId, "Mensal");
+      detailBackdrop.classList.remove("open");
+    });
+    document.getElementById("detailAddAnnualBtn").addEventListener("click", () => {
+      if (state.activeDetailId) addToCart(state.activeDetailId, "Anual");
+      detailBackdrop.classList.remove("open");
+    });
+
+    // Login modal controls
+    const loginBackdrop = document.getElementById("loginBackdrop");
+    document.getElementById("openLoginBtn").addEventListener("click", () => {
+      loginBackdrop.classList.add("open");
+    });
+    document.getElementById("closeLoginBtn").addEventListener("click", () => {
+      loginBackdrop.classList.remove("open");
+    });
+    loginBackdrop.addEventListener("click", (e) => {
+      if (e.target === loginBackdrop) loginBackdrop.classList.remove("open");
+    });
+    document.getElementById("loginForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("loginName").value.trim() || "Membro";
+      const role = document.getElementById("loginRole").value;
+      state.user = { name, role };
+      renderSession();
+      loginBackdrop.classList.remove("open");
+      showToast(`Sessão iniciada como ${name}`);
+    });
+    document.getElementById("logoutBtn").addEventListener("click", () => {
+      state.user = null;
+      renderSession();
+      showToast("Sessão encerrada");
+    });
+
+    // Initial render
+    renderCatalog();
+    renderCart();
+    renderSession();
+  </script>
+</body>
+</html>
